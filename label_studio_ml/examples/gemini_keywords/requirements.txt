@@ -1,0 +1,4 @@
+# 优先使用新 SDK（推荐）
+google-genai>=1.0.0
+# 备用：若未安装 google-genai，可取消下一行注释使用旧版
+# google-generativeai>=0.8.0

@@ -1,0 +1,21 @@
+version: "3.8"
+
+services:
+  gemini_keywords:
+    container_name: gemini_keywords
+    build:
+      context: .
+      args:
+        TEST_ENV: ${TEST_ENV}
+    environment:
+      - GEMINI_API_KEY=${GEMINI_API_KEY}
+      - GEMINI_MODEL=${GEMINI_MODEL:-gemini-2.0-flash}
+      - LABEL_STUDIO_URL=${LABEL_STUDIO_URL:-http://localhost:8080}
+      - LABEL_STUDIO_API_KEY=${LABEL_STUDIO_API_KEY}
+      - LOG_LEVEL=${LOG_LEVEL:-INFO}
+      - WORKERS=1
+      - THREADS=8
+    ports:
+      - "9090:9090"
+    volumes:
+      - "./data/server:/data"
